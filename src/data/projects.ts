@@ -71,6 +71,16 @@ export const projects: Project[] = [
       "Through Talendos: product and platform work where applied AI, customer experience, and operations meet.",
   },
   {
+    name: "inquoto.ai",
+    href: "https://inquoto.ai/",
+    label: "Founding partner & CTO",
+    mark: "IQ",
+    image: "project-screens/inquoto.webp",
+    tone: "blue",
+    description:
+      "AI-powered tender management for construction and finishing trades across Germany, Austria, and Switzerland.",
+  },
+  {
     name: "Talendos",
     href: "https://talendos.com",
     label: "Emerging values",
