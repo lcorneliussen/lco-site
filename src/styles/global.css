@@ -270,17 +270,56 @@ h2 {
   letter-spacing: -0.025em;
   line-height: 1.04;
 }
+.reel-navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.reel-meta {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.2rem 0.65rem;
+  min-width: 10.5rem;
+}
+.reel-hint,
+.reel-status {
+  color: var(--muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.reel-hint {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.reel-status {
+  min-width: 4.8rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-align: right;
+}
+.reel-progress {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(24, 34, 29, 0.12);
+}
+.reel-progress > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  transition:
+    left 180ms ease,
+    width 180ms ease;
+}
 .reel-controls {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-}
-.reel-status {
-  min-width: 4.2rem;
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.72rem;
-  text-align: right;
 }
 .reel-controls button {
   display: grid;
@@ -296,6 +335,11 @@ h2 {
 .reel-controls button:hover {
   color: white;
   background: var(--ink);
+}
+.reel-controls button:disabled {
+  color: rgba(24, 34, 29, 0.26);
+  background: rgba(255, 255, 255, 0.28);
+  cursor: default;
 }
 .card-reel {
   display: grid;
@@ -1008,6 +1052,9 @@ h2 {
     font-size: 0.72rem;
   }
   .showcase-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
     padding-bottom: 0.55rem;
   }
   h2 {
@@ -1016,6 +1063,23 @@ h2 {
   .reel-controls button {
     width: 2rem;
     height: 2rem;
+  }
+  .reel-navigation {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+  .reel-meta {
+    width: min(13rem, calc(100% - 5rem));
+    min-width: 0;
+    gap: 0.15rem 0.45rem;
+  }
+  .reel-hint {
+    font-size: 0.64rem;
+  }
+  .reel-status {
+    min-width: 4.5rem;
+    font-size: 0.64rem;
   }
   .card-reel,
   .interest-reel {

@@ -179,20 +179,34 @@ const xProfile = await getXProfileStatus();
               <p class="eyebrow">Selected work</p>
               <h2 id="work-title">Things I build.</h2>
             </div>
-            <div class="reel-controls" aria-label="Work carousel controls">
-              <span class="reel-status" data-reel-status>
-                01 / {String(projects.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                data-reel-prev
-                aria-label="Previous projects"
-              >
-                ←
-              </button>
-              <button type="button" data-reel-next aria-label="Next projects">
-                →
-              </button>
+            <div class="reel-navigation" aria-label="Work scroller controls">
+              <div class="reel-meta">
+                <span class="reel-hint" data-reel-hint>
+                  Drag / scroll
+                </span>
+                <span class="reel-status" data-reel-status aria-live="polite">
+                  1 of {projects.length}
+                </span>
+                <span
+                  class="reel-progress"
+                  data-reel-progress
+                  aria-hidden="true"
+                >
+                  <span data-reel-progress-fill></span>
+                </span>
+              </div>
+              <div class="reel-controls">
+                <button
+                  type="button"
+                  data-reel-prev
+                  aria-label="Previous project"
+                >
+                  ←
+                </button>
+                <button type="button" data-reel-next aria-label="Next project">
+                  →
+                </button>
+              </div>
             </div>
           </div>
           <div
@@ -250,20 +264,37 @@ const xProfile = await getXProfileStatus();
               <p class="eyebrow">My open source · Upstream PRs</p>
               <h2 id="interests-title">Open source &amp; contributions.</h2>
             </div>
-            <div class="reel-controls" aria-label="Interest carousel controls">
-              <span class="reel-status" data-reel-status>
-                01 / {String(interests.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                data-reel-prev
-                aria-label="Previous interests"
-              >
-                ←
-              </button>
-              <button type="button" data-reel-next aria-label="Next interests">
-                →
-              </button>
+            <div
+              class="reel-navigation"
+              aria-label="Interest scroller controls"
+            >
+              <div class="reel-meta">
+                <span class="reel-hint" data-reel-hint>
+                  Drag / scroll
+                </span>
+                <span class="reel-status" data-reel-status aria-live="polite">
+                  1 of {interests.length}
+                </span>
+                <span
+                  class="reel-progress"
+                  data-reel-progress
+                  aria-hidden="true"
+                >
+                  <span data-reel-progress-fill></span>
+                </span>
+              </div>
+              <div class="reel-controls">
+                <button
+                  type="button"
+                  data-reel-prev
+                  aria-label="Previous interest"
+                >
+                  ←
+                </button>
+                <button type="button" data-reel-next aria-label="Next interest">
+                  →
+                </button>
+              </div>
             </div>
           </div>
           <div
@@ -420,7 +451,11 @@ const xProfile = await getXProfileStatus();
         document.querySelectorAll("[data-reel]").forEach((reel) => {
           const panel = reel.closest("[data-panel]");
           const cards = [...reel.children];
+          const hint = panel.querySelector("[data-reel-hint]");
           const status = panel.querySelector("[data-reel-status]");
+          const progress = panel.querySelector("[data-reel-progress-fill]");
+          const previous = panel.querySelector("[data-reel-prev]");
+          const next = panel.querySelector("[data-reel-next]");
           let paused = false;
           let userControlled = false;
           let timer;
@@ -436,8 +471,6 @@ const xProfile = await getXProfileStatus();
             cards[1]
               ? cards[1].offsetLeft - cards[0].offsetLeft
               : reel.clientWidth;
-          const visibleCount = () =>
-            Math.max(1, Math.floor((reel.clientWidth + 8) / cardStep()));
           const activeIndex = () => {
             const step = cardStep();
             return step > 0
@@ -450,35 +483,72 @@ const xProfile = await getXProfileStatus();
                 )
               : 0;
           };
-          const update = () => {
-            if (status)
-              status.textContent = `${String(activeIndex() + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+          const visibleRange = () => {
+            const start = activeIndex();
+            const edge = reel.scrollLeft + reel.clientWidth - 2;
+            let end = start;
+            cards.forEach((card, index) => {
+              if (card.offsetLeft - cards[0].offsetLeft < edge) end = index;
+            });
+            return { start, end: Math.max(start, end) };
           };
-          const move = (direction) => {
-            const count = visibleCount();
+          const update = () => {
+            const { start, end } = visibleRange();
+            if (status) {
+              status.textContent = `${start + 1}${end > start ? `–${end + 1}` : ""} of ${cards.length}`;
+            }
+            const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
+            const visibleShare = Math.min(
+              1,
+              reel.clientWidth / reel.scrollWidth,
+            );
+            const position = maxScroll > 0 ? reel.scrollLeft / maxScroll : 0;
+            if (hint) {
+              hint.textContent =
+                maxScroll <= 2
+                  ? `All ${cards.length} shown`
+                  : matchMedia("(max-width: 38rem)").matches
+                    ? "Swipe"
+                    : "Drag / scroll";
+            }
+            if (progress) {
+              progress.style.width = `${visibleShare * 100}%`;
+              progress.style.left = `${position * (1 - visibleShare) * 100}%`;
+            }
+            if (previous) previous.disabled = reel.scrollLeft <= 2;
+            if (next) next.disabled = reel.scrollLeft >= maxScroll - 2;
+          };
+          const move = (direction, wrap = false) => {
             const current = activeIndex();
-            const lastStart = Math.max(0, cards.length - count);
-            let next = direction > 0 ? current + count : current - count;
-            if (next > lastStart) next = 0;
-            if (next < 0) next = lastStart;
+            const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
+            let target = current + direction;
+            if (
+              target >= cards.length ||
+              (direction > 0 && reel.scrollLeft >= maxScroll - 2)
+            ) {
+              if (!wrap) return;
+              target = 0;
+            }
+            if (target < 0) {
+              if (!wrap) return;
+              target = cards.length - 1;
+            }
             reel.scrollTo({
-              left: cards[next]?.offsetLeft || 0,
+              left: cards[target]
+                ? cards[target].offsetLeft - cards[0].offsetLeft
+                : 0,
               behavior: reducedMotion.matches ? "auto" : "smooth",
             });
           };
 
-          panel
-            .querySelector("[data-reel-prev]")
-            ?.addEventListener("click", () => {
-              stopAutoplay();
-              move(-1);
-            });
-          panel
-            .querySelector("[data-reel-next]")
-            ?.addEventListener("click", () => {
-              stopAutoplay();
-              move(1);
-            });
+          previous?.addEventListener("click", () => {
+            stopAutoplay();
+            move(-1);
+          });
+          next?.addEventListener("click", () => {
+            stopAutoplay();
+            move(1);
+          });
           reel.addEventListener("scroll", update, { passive: true });
           panel.addEventListener("panelshown", update);
           reel.addEventListener("keydown", (event) => {
@@ -511,9 +581,10 @@ const xProfile = await getXProfileStatus();
                 !reducedMotion.matches &&
                 panel.classList.contains("is-visible")
               )
-                move(1);
+                move(1, true);
             }, 5200);
           }
+          new ResizeObserver(update).observe(reel);
           addEventListener("beforeunload", () => clearInterval(timer), {
             once: true,
           });
