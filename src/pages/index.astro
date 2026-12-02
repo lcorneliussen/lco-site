@@ -180,21 +180,9 @@ const xProfile = await getXProfileStatus();
               <h2 id="work-title">Things I build.</h2>
             </div>
             <div class="reel-navigation" aria-label="Work scroller controls">
-              <div class="reel-meta">
-                <span class="reel-hint" data-reel-hint>
-                  Drag / scroll
-                </span>
-                <span class="reel-status" data-reel-status aria-live="polite">
-                  1 of {projects.length}
-                </span>
-                <span
-                  class="reel-progress"
-                  data-reel-progress
-                  aria-hidden="true"
-                >
-                  <span data-reel-progress-fill></span>
-                </span>
-              </div>
+              <span class="reel-status" data-reel-status aria-live="polite">
+                1 / {projects.length}
+              </span>
               <div class="reel-controls">
                 <button
                   type="button"
@@ -267,21 +255,9 @@ const xProfile = await getXProfileStatus();
               class="reel-navigation"
               aria-label="Interest scroller controls"
             >
-              <div class="reel-meta">
-                <span class="reel-hint" data-reel-hint>
-                  Drag / scroll
-                </span>
-                <span class="reel-status" data-reel-status aria-live="polite">
-                  1 of {interests.length}
-                </span>
-                <span
-                  class="reel-progress"
-                  data-reel-progress
-                  aria-hidden="true"
-                >
-                  <span data-reel-progress-fill></span>
-                </span>
-              </div>
+              <span class="reel-status" data-reel-status aria-live="polite">
+                1 / {interests.length}
+              </span>
               <div class="reel-controls">
                 <button
                   type="button"
@@ -450,9 +426,7 @@ const xProfile = await getXProfileStatus();
         document.querySelectorAll("[data-reel]").forEach((reel) => {
           const panel = reel.closest("[data-panel]");
           const cards = [...reel.children];
-          const hint = panel.querySelector("[data-reel-hint]");
           const status = panel.querySelector("[data-reel-status]");
-          const progress = panel.querySelector("[data-reel-progress-fill]");
           const previous = panel.querySelector("[data-reel-prev]");
           const next = panel.querySelector("[data-reel-next]");
 
@@ -484,26 +458,11 @@ const xProfile = await getXProfileStatus();
           const update = () => {
             const { start, end } = visibleRange();
             if (status) {
-              status.textContent = `${start + 1}${end > start ? `–${end + 1}` : ""} of ${cards.length}`;
+              status.textContent = `${start + 1}${end > start ? `–${end + 1}` : ""} / ${cards.length}`;
             }
             const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
-            const visibleShare = Math.min(
-              1,
-              reel.clientWidth / reel.scrollWidth,
-            );
-            const position = maxScroll > 0 ? reel.scrollLeft / maxScroll : 0;
-            if (hint) {
-              hint.textContent =
-                maxScroll <= 2
-                  ? `All ${cards.length} shown`
-                  : matchMedia("(max-width: 38rem)").matches
-                    ? "Swipe"
-                    : "Drag / scroll";
-            }
-            if (progress) {
-              progress.style.width = `${visibleShare * 100}%`;
-              progress.style.left = `${position * (1 - visibleShare) * 100}%`;
-            }
+            if (maxScroll <= 2 && status)
+              status.textContent = `${cards.length} / ${cards.length}`;
             if (previous) previous.disabled = reel.scrollLeft <= 2;
             if (next) next.disabled = reel.scrollLeft >= maxScroll - 2;
           };
