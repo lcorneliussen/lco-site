@@ -212,7 +212,6 @@ const xProfile = await getXProfileStatus();
           <div
             class="card-reel project-reel"
             data-reel
-            data-autoplay="true"
             tabindex="0"
             aria-label="Selected work. Swipe or use arrow keys to browse."
           >
@@ -456,16 +455,6 @@ const xProfile = await getXProfileStatus();
           const progress = panel.querySelector("[data-reel-progress-fill]");
           const previous = panel.querySelector("[data-reel-prev]");
           const next = panel.querySelector("[data-reel-next]");
-          let paused = false;
-          let userControlled = false;
-          let timer;
-
-          const stopAutoplay = () => {
-            if (userControlled) return;
-            userControlled = true;
-            reel.dataset.autoplayStopped = "true";
-            clearInterval(timer);
-          };
 
           const cardStep = () =>
             cards[1]
@@ -518,20 +507,18 @@ const xProfile = await getXProfileStatus();
             if (previous) previous.disabled = reel.scrollLeft <= 2;
             if (next) next.disabled = reel.scrollLeft >= maxScroll - 2;
           };
-          const move = (direction, wrap = false) => {
+          const move = (direction) => {
             const current = activeIndex();
             const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
-            let target = current + direction;
+            const target = current + direction;
             if (
               target >= cards.length ||
               (direction > 0 && reel.scrollLeft >= maxScroll - 2)
             ) {
-              if (!wrap) return;
-              target = 0;
+              return;
             }
             if (target < 0) {
-              if (!wrap) return;
-              target = cards.length - 1;
+              return;
             }
             reel.scrollTo({
               left: cards[target]
@@ -542,11 +529,9 @@ const xProfile = await getXProfileStatus();
           };
 
           previous?.addEventListener("click", () => {
-            stopAutoplay();
             move(-1);
           });
           next?.addEventListener("click", () => {
-            stopAutoplay();
             move(1);
           });
           reel.addEventListener("scroll", update, { passive: true });
@@ -554,40 +539,10 @@ const xProfile = await getXProfileStatus();
           reel.addEventListener("keydown", (event) => {
             if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
               event.preventDefault();
-              stopAutoplay();
               move(event.key === "ArrowRight" ? 1 : -1);
             }
           });
-          ["pointerdown", "touchstart", "wheel"].forEach((name) =>
-            reel.addEventListener(name, stopAutoplay, { passive: true }),
-          );
-          ["mouseenter", "focusin"].forEach((name) =>
-            reel.addEventListener(name, () => (paused = true), {
-              passive: true,
-            }),
-          );
-          ["mouseleave", "focusout"].forEach((name) =>
-            reel.addEventListener(name, () => (paused = false), {
-              passive: true,
-            }),
-          );
-
-          if (reel.dataset.autoplay === "true") {
-            timer = setInterval(() => {
-              if (
-                !paused &&
-                !userControlled &&
-                !document.hidden &&
-                !reducedMotion.matches &&
-                panel.classList.contains("is-visible")
-              )
-                move(1, true);
-            }, 5200);
-          }
           new ResizeObserver(update).observe(reel);
-          addEventListener("beforeunload", () => clearInterval(timer), {
-            once: true,
-          });
           update();
         });
       })();
