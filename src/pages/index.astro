@@ -423,6 +423,8 @@ const xProfile = await getXProfileStatus();
         dualLayout.addEventListener("change", syncPanels);
         syncPanels();
 
+        const reelResets = [];
+
         document.querySelectorAll("[data-reel]").forEach((reel) => {
           const panel = reel.closest("[data-panel]");
           const cards = [...reel.children];
@@ -466,6 +468,16 @@ const xProfile = await getXProfileStatus();
             if (previous) previous.disabled = reel.scrollLeft <= 2;
             if (next) next.disabled = reel.scrollLeft >= maxScroll - 2;
           };
+          const reset = () => {
+            const scrollBehavior = reel.style.scrollBehavior;
+            const scrollSnapType = reel.style.scrollSnapType;
+            reel.style.scrollBehavior = "auto";
+            reel.style.scrollSnapType = "none";
+            reel.scrollLeft = 0;
+            reel.style.scrollBehavior = scrollBehavior;
+            reel.style.scrollSnapType = scrollSnapType;
+            update();
+          };
           const move = (direction) => {
             const current = activeIndex();
             const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
@@ -494,16 +506,33 @@ const xProfile = await getXProfileStatus();
             move(1);
           });
           reel.addEventListener("scroll", update, { passive: true });
-          panel.addEventListener("panelshown", update);
+          panel.addEventListener("panelshown", reset);
           reel.addEventListener("keydown", (event) => {
             if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
               event.preventDefault();
               move(event.key === "ArrowRight" ? 1 : -1);
             }
           });
-          new ResizeObserver(update).observe(reel);
-          update();
+          let previousWidth = reel.clientWidth;
+          new ResizeObserver(() => {
+            const widthChanged = Math.abs(reel.clientWidth - previousWidth) > 1;
+            previousWidth = reel.clientWidth;
+            if (widthChanged) reset();
+            else update();
+          }).observe(reel);
+          reelResets.push(reset);
+          reset();
         });
+
+        const resetAllReels = () => {
+          requestAnimationFrame(() => {
+            reelResets.forEach((reset) => reset());
+            requestAnimationFrame(() => reelResets.forEach((reset) => reset()));
+          });
+        };
+
+        window.addEventListener("pageshow", resetAllReels);
+        window.addEventListener("load", resetAllReels, { once: true });
       })();
     </script>
   </body>
