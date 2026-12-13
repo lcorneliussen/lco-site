@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     name: "whoo",
     href: "https://whoo.ai",
-    label: "Shareholder & CTO",
+    label: "Partner & CTO",
     mark: "◎",
     image: "project-screens/whoo.webp",
     tone: "plum",
