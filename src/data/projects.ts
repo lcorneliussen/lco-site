@@ -21,7 +21,7 @@ export const projects: Project[] = [
     tone: "blue",
     category: "companies",
     description:
-      "AI-powered tender management for construction and finishing trades across Germany, Austria, and Switzerland.",
+      "We’re building AI to help construction contractors check quantities and spot missing details before bidding. Each answer points back to the relevant drawing, specification or email.",
   },
   {
     name: "whoo",
