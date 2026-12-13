@@ -31,8 +31,7 @@ export const projects: Project[] = [
     image: "project-screens/whoo.webp",
     tone: "plum",
     category: "companies",
-    description:
-      "Cloud-based intercoms and access technology, built around a practical product platform and applied AI.",
+    description: "Cloud-based intercoms and access control for buildings.",
   },
   {
     name: "OMS Prüfservice",
@@ -43,7 +42,7 @@ export const projects: Project[] = [
     tone: "blue",
     category: "companies",
     description:
-      "Digital platforms and technology work for electrical safety at scale across Germany.",
+      "I lead data work for a team that tests electrical equipment across Germany.",
   },
   {
     name: "Faktum Faktura",
@@ -76,7 +75,7 @@ export const projects: Project[] = [
     tone: "plum",
     category: "investments",
     description:
-      "Feedback operations software that turns reviews and surveys into visible patterns and measurable improvements.",
+      "Find recurring problems in customer reviews and surveys, then track what changes.",
   },
   {
     name: "taba.sh",
@@ -90,17 +89,6 @@ export const projects: Project[] = [
       "Git worktree collections for work that spans repositories, agents, and environments. One workspace per task.",
   },
   {
-    name: "pqx.design",
-    href: "https://pqx.design/",
-    label: "UX principles",
-    mark: "pqx",
-    image: "project-screens/pqx.webp",
-    tone: "forest",
-    category: "tooling",
-    description:
-      "Personal UX principles for people and coding agents, explored through an interactive affordance-cycle guide.",
-  },
-  {
     name: "ppf",
     href: "https://github.com/lcorneliussen/ppf",
     label: "Agent guidance",
@@ -112,6 +100,17 @@ export const projects: Project[] = [
       "Past in Git, present in code, future in the tracker — deterministic agent guidance instead of drifting prose.",
   },
   {
+    name: "pqx.design",
+    href: "https://pqx.design/",
+    label: "UX principles",
+    mark: "pqx",
+    image: "project-screens/pqx.webp",
+    tone: "forest",
+    category: "tooling",
+    description:
+      "Personal UX principles for people and coding agents, explored through an interactive affordance-cycle guide.",
+  },
+  {
     name: "weeks.app",
     href: "https://about.weeks.app",
     label: "Shift planning",
@@ -120,7 +119,7 @@ export const projects: Project[] = [
     tone: "forest",
     category: "productivity",
     description:
-      "Staff scheduling for the messy parts of real operations, with an API and agent-friendly command-line tools.",
+      "Coordinate shifts across a team, from the weekly schedule to last-minute changes. Includes an API and CLI.",
   },
   {
     name: "kaessli.app",
@@ -130,7 +129,7 @@ export const projects: Project[] = [
     tone: "amber",
     category: "productivity",
     description:
-      "A focused application for shared money, clear records, and less administrative friction.",
+      "Plan a budget, track shared expenses and keep an inventory in one place.",
   },
   {
     name: "jenda.run",
@@ -141,12 +140,12 @@ export const projects: Project[] = [
     tone: "blue",
     category: "productivity",
     description:
-      "A shared, understandable view of time-based workflows — built to make complex processes easier to run together.",
+      "Build an event rundown so everyone knows what happens next, who’s up and how much time is left.",
   },
   {
     name: "anuary.app",
     href: "https://anuary.app/",
-    label: "Free to use today",
+    label: "Annual planning",
     mark: "A",
     image: "project-screens/anuary.webp",
     tone: "plum",
@@ -159,30 +158,23 @@ export const projects: Project[] = [
 export const projectSections = [
   {
     id: "companies",
-    eyebrow: "Operating roles",
-    title: "Companies I build.",
-    summary:
-      "Long-term responsibility for product, technology, data, and the teams around them.",
+    eyebrow: "Companies",
+    title: "Current roles",
   },
   {
     id: "investments",
     eyebrow: "Through Talendos",
-    title: "Investments.",
-    summary: "Software companies I back as an investor through Talendos.",
+    title: "Investments",
   },
   {
     id: "tooling",
-    eyebrow: "Principles into practice",
-    title: "Tooling.",
-    summary:
-      "Small, opinionated tools for agents, product work, and durable software practice.",
+    eyebrow: "For developers",
+    title: "Tooling",
   },
   {
     id: "productivity",
     eyebrow: "Free to use today",
-    title: "Productivity apps.",
-    summary:
-      "Focused applications for planning, coordination, and shared operational clarity.",
+    title: "Productivity apps",
   },
 ] as const;
 
@@ -240,7 +232,7 @@ export const interests = [
     mark: "OC",
     href: "https://github.com/openclaw/openclaw",
     primaryLabel: "GitHub",
-    image: "interest-screens/openclaw.webp",
+    image: "interest-screens/openclaw.png",
     description:
       "The open-source AI assistant that gets things done across operating systems and platforms.",
   },

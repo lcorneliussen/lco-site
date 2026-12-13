@@ -1,0 +1,29 @@
+---
+const rings = Array.from({ length: 44 }, (_, i) => i);
+---
+
+<div class="portrait">
+  <svg viewBox="0 0 480 380" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width="1.1">
+      {rings.map((i) => (
+        <ellipse
+          cx="240"
+          cy="190"
+          rx={208 - i * 1.6}
+          ry={95 + i * 1.36}
+          transform={"rotate(" + (-38 + i * 2.9) + " 240 190)"}
+        />
+      ))}
+    </g>
+    <g stroke="currentColor" opacity=".55">
+      <path d="M22 30h16m-8-8v16M442 30h16m-8-8v16M22 350h16m-8-8v16M442 350h16m-8-8v16" />
+    </g>
+    <circle cx="388" cy="100" r="10" fill="var(--orange)" />
+  </svg>
+  <img
+    src={import.meta.env.BASE_URL + "lars-corneliussen.jpg"}
+    alt="Lars Corneliussen"
+    width="170"
+    height="170"
+  />
+</div>

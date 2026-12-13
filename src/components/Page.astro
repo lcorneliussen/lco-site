@@ -1,0 +1,92 @@
+---
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "../styles/global.css";
+interface Props {
+  page: string;
+  title: string;
+  description: string;
+}
+const { page, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  ["Work", ""],
+  ["Church", "bcc/"],
+  ["Personal", "about/"],
+];
+const social = [
+  ["GitHub", "https://github.com/lcorneliussen"],
+  ["LinkedIn", "https://de.linkedin.com/in/lcorneliussen"],
+  ["X", "https://x.com/lcorneliussen"],
+];
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={base + "favicon.svg"} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:image"
+      content={new URL(base + "lars-corneliussen.jpg", Astro.site)}
+    />
+  </head>
+  <body id="top">
+    <a class="skip" href="#work">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="shell mast">
+        <a class="wordmark" href={base}>
+          <img src={base + "lc-mark.svg"} alt="" width="43" height="30" />
+          Lars Corneliussen
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map(([name, path]) => (
+            <a
+              href={base + path}
+              aria-current={page === name ? "page" : undefined}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <a class="contact" href={social[1][1]}>
+          LinkedIn ↗
+        </a>
+      </div>
+    </header>
+    <main class="shell" id="work">
+      <slot />
+    </main>
+    <footer>
+      <div class="shell">
+        <div class="end">
+          <strong>
+            Lars <em>Corneliussen</em>
+          </strong>
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <div class="end">
+          <span>© {new Date().getFullYear()} · Waltrop, Germany</span>
+          <nav aria-label="Social profiles">
+            {social.map(([name, href]) => (
+              <a href={href} rel="me">
+                {name} ↗
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
