@@ -468,8 +468,11 @@ footer nav,
   background: #ffd4af;
   color: #873819;
 }
+.about-card-media {
+  aspect-ratio: 4 / 3;
+}
 .about-family img {
-  object-position: center 36%;
+  object-fit: contain;
 }
 @media (prefers-reduced-motion: no-preference) {
   .frame img,
@@ -608,7 +611,6 @@ footer nav,
     gap: 0.8rem;
   }
   .frame,
-  .about-card-media,
   .dcg-card-visual {
     aspect-ratio: 16/9;
   }
