@@ -579,6 +579,23 @@ footer nav,
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .projects,
+  #productivity .projects,
+  .dcg-responsibilities,
+  .about-facts {
+    row-gap: 1.5rem;
+  }
+  .project + .project,
+  .dcg-card + .dcg-card,
+  .about-card + .about-card {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .details,
+  .dcg-card-visual + div,
+  .about-card-media + div {
+    padding-top: 0.75rem;
+  }
   .section-heading {
     flex-wrap: wrap;
     gap: 0.5rem;
