@@ -1,5 +1,5 @@
 ---
-import { interests, projects } from "../data/projects";
+import { interests, projects, projectSections } from "../data/projects";
 import { getXProfileStatus } from "../lib/x-profile";
 import "../styles/global.css";
 
@@ -8,6 +8,10 @@ const home = base.endsWith("/") ? base : `${base}/`;
 const canonical = new URL(home, Astro.site);
 const year = new Date().getFullYear();
 const xProfile = await getXProfileStatus();
+const groups = projectSections.map((section) => ({
+  ...section,
+  projects: projects.filter((project) => project.category === section.id),
+}));
 ---
 
 <!doctype html>
@@ -29,40 +33,23 @@ const xProfile = await getXProfileStatus();
     />
     <meta
       property="og:description"
-      content="Software products, long-term client work, open-source contributions, and current interests."
+      content="Operating roles, investments, tools, productivity apps, and open-source work."
     />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <title>Lars Corneliussen — Builder & technologist</title>
   </head>
-  <body>
+  <body class="portfolio-page">
     <header class="shell site-header">
       <a class="wordmark" href={home}>
         <img src={`${home}lc-mark.svg`} alt="" width="28" height="28" />
         <span>Lars Corneliussen</span>
       </a>
       <div class="header-links">
-        <nav class="site-nav" aria-label="Portfolio sections">
-          <button
-            class="nav-tab is-active"
-            type="button"
-            data-show-panel="work"
-            aria-controls="work"
-            aria-selected="true"
-          >
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link is-active" href="#work" aria-current="page">
             Work
-          </button>
-          {xProfile?.isFresh && (
-            <button
-              class="nav-tab"
-              type="button"
-              data-show-panel="on-x"
-              aria-controls="on-x"
-              aria-selected="false"
-            >
-              Updates
-            </button>
-          )}
+          </a>
           <a class="nav-link" href={`${home}bcc/`}>
             Church
           </a>
@@ -70,221 +57,178 @@ const xProfile = await getXProfileStatus();
             Personal
           </a>
         </nav>
-        <nav class="social-links" aria-label="Social profiles">
+        <nav
+          class="social-links social-text-links"
+          aria-label="Social profiles"
+        >
           <a
             href="https://github.com/lcorneliussen"
             target="_blank"
             rel="me noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-            </svg>
+            GitHub
           </a>
           <a
             href="https://de.linkedin.com/in/lcorneliussen"
             target="_blank"
             rel="me noreferrer"
-            aria-label="LinkedIn"
-            title="LinkedIn"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
+            LinkedIn
           </a>
           <a
             href="https://x.com/lcorneliussen"
             target="_blank"
             rel="me noreferrer"
-            aria-label="X"
-            title="X"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
-            </svg>
+            X
           </a>
         </nav>
       </div>
     </header>
 
-    <main class="shell viewport-main">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Builder · Technologist · Partner</p>
-          <h1>I build software and the teams around it.</h1>
-          <p class="intro">
-            I work where products, operations, and people meet — creating tools,
-            growing platforms, and staying with hard problems long enough to
-            make them simple.
-          </p>
-        </div>
-        <aside class="hero-profile" aria-label="About Lars Corneliussen">
-          <img
-            src={`${home}lars-corneliussen.jpg`}
-            alt="Lars Corneliussen"
-            width="170"
-            height="170"
-          />
-          <div class="hero-note">
-            <strong>Germany · Europe</strong>
-            <p>
-              Founder of Talendos. Product builder, engineering partner,
-              open-source contributor.
+    <main id="work">
+      <section class="shell portfolio-overview" aria-labelledby="page-title">
+        <div class="overview-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Builder · Technologist · Partner</p>
+            <h1 id="page-title">I build software and the teams around it.</h1>
+            <p class="intro">
+              I work where products, operations, and people meet — creating
+              tools, growing platforms, and staying with hard problems long
+              enough to make them simple.
             </p>
           </div>
-        </aside>
-      </div>
+          <aside class="overview-profile" aria-label="About Lars Corneliussen">
+            <img
+              src={`${home}lars-corneliussen.jpg`}
+              alt="Lars Corneliussen"
+              width="170"
+              height="170"
+            />
+            <div>
+              <p class="eyebrow">Germany · Europe</p>
+              <p>
+                Product builder, engineering partner, and open-source
+                contributor.
+              </p>
+            </div>
+          </aside>
+        </div>
 
-      <div class="showcase" aria-live="polite">
-        <nav class="mobile-tabs" aria-label="Portfolio sections">
-          <button
-            class="nav-tab is-active"
-            type="button"
-            data-show-panel="work"
-            aria-controls="work"
-            aria-selected="true"
-          >
-            Work
-          </button>
-          <button
-            class="nav-tab"
-            type="button"
-            data-show-panel="interests"
-            aria-controls="interests"
-            aria-selected="false"
-          >
-            Interests
-          </button>
-          {xProfile?.isFresh && (
-            <button
-              class="nav-tab"
-              type="button"
-              data-show-panel="on-x"
-              aria-controls="on-x"
-              aria-selected="false"
-            >
-              Updates
-            </button>
-          )}
+        <a
+          class="talendos-umbrella"
+          href="https://talendos.com"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="eyebrow">The umbrella</span>
+          <strong>Talendos</strong>
+          <span>
+            My consultancy and investment vehicle for long-term operating roles
+            and software companies.
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <nav class="category-summary" aria-label="Work categories">
+          {groups.map((group, index) => (
+            <a href={`#${group.id}`}>
+              <span class="summary-index">0{index + 1}</span>
+              <span>
+                <strong>{group.title}</strong>
+                <small>
+                  {group.projects.map((project) => project.name).join(" · ")}
+                </small>
+              </span>
+              <span class="summary-count">{group.projects.length}</span>
+            </a>
+          ))}
         </nav>
-        <section
-          id="work"
-          class="showcase-panel is-active is-visible"
-          aria-labelledby="work-title"
-          data-panel="work"
-        >
-          <div class="showcase-head">
-            <div>
-              <p class="eyebrow">Selected work</p>
-              <h2 id="work-title">Things I build.</h2>
-            </div>
-            <div class="reel-navigation" aria-label="Work scroller controls">
-              <span class="reel-status" aria-live="polite">
-                <span data-reel-status>1 / {projects.length}</span>
-                <span class="mobile-reel-count">{projects.length} projects</span>
-              </span>
-              <div class="reel-controls">
-                <button
-                  type="button"
-                  data-reel-prev
-                  aria-label="Previous project"
-                >
-                  ←
-                </button>
-                <button type="button" data-reel-next aria-label="Next project">
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-          <div
-            class="card-reel project-reel"
-            data-reel
-            tabindex="0"
-            aria-label="Selected work projects"
+        <a class="scroll-cue" href="#companies">
+          Explore the work <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <div class="shell portfolio-content">
+        {groups.map((group) => (
+          <section
+            class="work-section"
+            id={group.id}
+            aria-labelledby={`${group.id}-title`}
           >
-            {projects.map((project, index) => (
-              <a
-                class:list={["project-card", `tone-${project.tone}`]}
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div class="project-card-top">
-                  <p class="card-label">{project.label}</p>
-                  <span class="project-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                {project.image ? (
-                  <div class="project-visual" aria-hidden="true">
-                    <img
-                      src={`${home}${project.image}`}
-                      alt=""
-                      width="720"
-                      height="405"
-                      loading={index < 4 ? "eager" : "lazy"}
-                    />
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow">{group.eyebrow}</p>
+                <h2 id={`${group.id}-title`}>{group.title}</h2>
+              </div>
+              <p>{group.summary}</p>
+            </header>
+            <div class="project-grid">
+              {group.projects.map((project, index) => (
+                <a
+                  class:list={[
+                    "project-card",
+                    "portfolio-card",
+                    `tone-${project.tone}`,
+                  ]}
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div class="project-card-top">
+                    <p class="card-label">{project.label}</p>
+                    <span class="project-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                ) : (
-                  <div class="project-mark" aria-hidden="true">
-                    {project.mark}
+                  {project.image ? (
+                    <div class="project-visual" aria-hidden="true">
+                      <img
+                        src={`${home}${project.image}`}
+                        alt=""
+                        width="720"
+                        height="405"
+                        loading={group.id === "companies" ? "eager" : "lazy"}
+                      />
+                    </div>
+                  ) : (
+                    <div class="project-mark" aria-hidden="true">
+                      {project.mark}
+                    </div>
+                  )}
+                  <div class="project-copy">
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
                   </div>
-                )}
-                <div class="project-copy">
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
 
         <section
-          id="interests"
-          class="showcase-panel"
-          aria-labelledby="interests-title"
-          data-panel="interests"
+          class="work-section open-source-section"
+          id="open-source"
+          aria-labelledby="open-source-title"
         >
-          <div class="showcase-head">
+          <header class="section-heading">
             <div>
-              <p class="eyebrow">My open source · Upstream PRs</p>
-              <h2 id="interests-title">Open source &amp; contributions.</h2>
+              <p class="eyebrow">My projects · Upstream PRs</p>
+              <h2 id="open-source-title">Open source &amp; upstream.</h2>
             </div>
-            <div
-              class="reel-navigation"
-              aria-label="Interest scroller controls"
-            >
-              <span class="reel-status" aria-live="polite">
-                <span data-reel-status>1 / {interests.length}</span>
-                <span class="mobile-reel-count">
-                  {interests.length} contributions
-                </span>
-              </span>
-              <div class="reel-controls">
-                <button
-                  type="button"
-                  data-reel-prev
-                  aria-label="Previous interest"
-                >
-                  ←
-                </button>
-                <button type="button" data-reel-next aria-label="Next interest">
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-          <div
-            class="card-reel interest-reel"
-            data-reel
-            tabindex="0"
-            aria-label="My open-source projects and contributions"
-          >
+            <p>
+              Things I maintain myself, plus focused contributions to projects I
+              use.
+            </p>
+          </header>
+          <div class="interest-grid">
             {interests.map((interest, index) => (
               <article
-                class:list={["interest-item", { "has-visual": interest.image }]}
+                class:list={[
+                  "interest-item",
+                  "portfolio-interest",
+                  { "has-visual": interest.image },
+                ]}
               >
                 <span class="project-index">
                   {String(index + 1).padStart(2, "0")}
@@ -334,18 +278,16 @@ const xProfile = await getXProfileStatus();
 
         {xProfile?.isFresh && (
           <section
-            id="on-x"
-            class="showcase-panel x-feed"
-            aria-labelledby="x-feed-title"
+            class="work-section x-feed"
+            id="updates"
             data-latest-post-at={xProfile.latestPostAt}
-            data-panel="on-x"
           >
-            <div class="showcase-head">
+            <header class="section-heading">
               <div>
                 <p class="eyebrow">Latest on X</p>
-                <h2 id="x-feed-title">What I’m thinking.</h2>
+                <h2>What I’m thinking.</h2>
               </div>
-            </div>
+            </header>
             <div class="x-timeline-shell">
               <a
                 class="twitter-timeline"
@@ -364,180 +306,27 @@ const xProfile = await getXProfileStatus();
               async
               charset="utf-8"
             ></script>
-            <script is:inline>
-              {
-                `
-                (() => {
-                  const section = document.querySelector("[data-latest-post-at]");
-                  if (!section) return;
-                  const latest = Date.parse(section.dataset.latestPostAt || "");
-                  if (!Number.isFinite(latest) || Date.now() - latest > 14 * 24 * 60 * 60 * 1000) {
-                    section.hidden = true;
-                  }
-                })();
-              `;
-              }
-            </script>
           </section>
         )}
       </div>
     </main>
 
-    <footer class="shell compact-footer">
+    <footer class="shell compact-footer portfolio-footer">
       <span>© {year} Lars Corneliussen</span>
       <span>Astro · GitHub Pages</span>
     </footer>
-    <script is:inline>
-      (() => {
-        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-        const tabs = [...document.querySelectorAll("[data-show-panel]")];
-        const panels = [...document.querySelectorAll("[data-panel]")];
 
-        const dualLayout = matchMedia(
-          "(min-width: 62rem) and (min-height: 48rem)",
-        );
-        let activePanel = location.hash === "#interests" ? "interests" : "work";
-
-        function syncPanels() {
-          const showBoth = dualLayout.matches && activePanel !== "on-x";
-          tabs.forEach((tab) => {
-            const active = tab.dataset.showPanel === activePanel;
-            tab.classList.toggle("is-active", active);
-            tab.setAttribute("aria-selected", String(active));
-          });
-          panels.forEach((panel) => {
-            const visible = showBoth
-              ? panel.dataset.panel === "work" ||
-                panel.dataset.panel === "interests"
-              : panel.dataset.panel === activePanel;
-            panel.classList.toggle("is-visible", visible);
-            panel.setAttribute("aria-hidden", String(!visible));
-            if (visible) panel.dispatchEvent(new Event("panelshown"));
-          });
-        }
-
-        function showPanel(id) {
-          activePanel = id;
-          syncPanels();
-        }
-
-        tabs.forEach((tab) =>
-          tab.addEventListener("click", () => showPanel(tab.dataset.showPanel)),
-        );
-        dualLayout.addEventListener("change", syncPanels);
-        syncPanels();
-
-        const reelResets = [];
-
-        document.querySelectorAll("[data-reel]").forEach((reel) => {
-          const panel = reel.closest("[data-panel]");
-          const cards = [...reel.children];
-          const status = panel.querySelector("[data-reel-status]");
-          const previous = panel.querySelector("[data-reel-prev]");
-          const next = panel.querySelector("[data-reel-next]");
-
-          const cardStep = () =>
-            cards[1]
-              ? cards[1].offsetLeft - cards[0].offsetLeft
-              : reel.clientWidth;
-          const activeIndex = () => {
-            const step = cardStep();
-            return step > 0
-              ? Math.max(
-                  0,
-                  Math.min(
-                    cards.length - 1,
-                    Math.round(reel.scrollLeft / step),
-                  ),
-                )
-              : 0;
-          };
-          const visibleRange = () => {
-            const start = activeIndex();
-            const edge = reel.scrollLeft + reel.clientWidth - 2;
-            let end = start;
-            cards.forEach((card, index) => {
-              if (card.offsetLeft - cards[0].offsetLeft < edge) end = index;
-            });
-            return { start, end: Math.max(start, end) };
-          };
-          const update = () => {
-            const { start, end } = visibleRange();
-            if (status) {
-              status.textContent = `${start + 1}${end > start ? `–${end + 1}` : ""} / ${cards.length}`;
-            }
-            const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
-            if (maxScroll <= 2 && status)
-              status.textContent = `${cards.length} / ${cards.length}`;
-            if (previous) previous.disabled = reel.scrollLeft <= 2;
-            if (next) next.disabled = reel.scrollLeft >= maxScroll - 2;
-          };
-          const reset = () => {
-            const scrollBehavior = reel.style.scrollBehavior;
-            const scrollSnapType = reel.style.scrollSnapType;
-            reel.style.scrollBehavior = "auto";
-            reel.style.scrollSnapType = "none";
-            reel.scrollLeft = 0;
-            reel.style.scrollBehavior = scrollBehavior;
-            reel.style.scrollSnapType = scrollSnapType;
-            update();
-          };
-          const move = (direction) => {
-            const current = activeIndex();
-            const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
-            const target = current + direction;
-            if (
-              target >= cards.length ||
-              (direction > 0 && reel.scrollLeft >= maxScroll - 2)
-            ) {
-              return;
-            }
-            if (target < 0) {
-              return;
-            }
-            reel.scrollTo({
-              left: cards[target]
-                ? cards[target].offsetLeft - cards[0].offsetLeft
-                : 0,
-              behavior: reducedMotion.matches ? "auto" : "smooth",
-            });
-          };
-
-          previous?.addEventListener("click", () => {
-            move(-1);
-          });
-          next?.addEventListener("click", () => {
-            move(1);
-          });
-          reel.addEventListener("scroll", update, { passive: true });
-          panel.addEventListener("panelshown", reset);
-          reel.addEventListener("keydown", (event) => {
-            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-              event.preventDefault();
-              move(event.key === "ArrowRight" ? 1 : -1);
-            }
-          });
-          let previousWidth = reel.clientWidth;
-          new ResizeObserver(() => {
-            const widthChanged = Math.abs(reel.clientWidth - previousWidth) > 1;
-            previousWidth = reel.clientWidth;
-            if (widthChanged) reset();
-            else update();
-          }).observe(reel);
-          reelResets.push(reset);
-          reset();
-        });
-
-        const resetAllReels = () => {
-          requestAnimationFrame(() => {
-            reelResets.forEach((reset) => reset());
-            requestAnimationFrame(() => reelResets.forEach((reset) => reset()));
-          });
-        };
-
-        window.addEventListener("pageshow", resetAllReels);
-        window.addEventListener("load", resetAllReels, { once: true });
-      })();
-    </script>
+    {xProfile?.isFresh && <script is:inline>
+      {
+        `
+          (() => {
+            const section = document.querySelector("[data-latest-post-at]");
+            if (!section) return;
+            const latest = Date.parse(section.dataset.latestPostAt || "");
+            if (!Number.isFinite(latest) || Date.now() - latest > 14 * 24 * 60 * 60 * 1000) section.hidden = true;
+          })();
+        `;
+      }
+    </script>}
   </body>
 </html>

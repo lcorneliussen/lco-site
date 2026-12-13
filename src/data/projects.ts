@@ -8,9 +8,76 @@ export type Project = {
   mark: string;
   image?: string;
   tone: "forest" | "blue" | "amber" | "plum" | "graphite";
+  category: "companies" | "investments" | "tooling" | "productivity";
 };
 
 export const projects: Project[] = [
+  {
+    name: "inquoto.ai",
+    href: "https://inquoto.ai/",
+    label: "Founding partner & CTO",
+    mark: "IQ",
+    image: "project-screens/inquoto.webp",
+    tone: "blue",
+    category: "companies",
+    description:
+      "AI-powered tender management for construction and finishing trades across Germany, Austria, and Switzerland.",
+  },
+  {
+    name: "whoo",
+    href: "https://whoo.ai",
+    label: "Shareholder & CTO",
+    mark: "◎",
+    image: "project-screens/whoo.webp",
+    tone: "plum",
+    category: "companies",
+    description:
+      "Cloud-based intercoms and access technology, built around a practical product platform and applied AI.",
+  },
+  {
+    name: "OMS Prüfservice",
+    href: "https://oms-pruefservice.de",
+    label: "Consultant / Data Lead",
+    mark: "Ω",
+    image: "project-screens/oms.webp",
+    tone: "blue",
+    category: "companies",
+    description:
+      "Digital platforms and technology work for electrical safety at scale across Germany.",
+  },
+  {
+    name: "Faktum Faktura",
+    href: "https://www.faktumfaktura.de",
+    label: "Investor",
+    mark: "F",
+    image: "project-screens/faktum-faktura.webp",
+    tone: "amber",
+    category: "investments",
+    description:
+      "Straightforward invoicing software for small businesses, including e-invoices and local-first data.",
+  },
+  {
+    name: "CC Billing",
+    href: "https://www.carecloud.de/",
+    label: "Investor",
+    mark: "CC",
+    image: "project-screens/carecloud.webp",
+    tone: "blue",
+    category: "investments",
+    description:
+      "Billing software for residential elderly care, built as part of the CareCloud platform.",
+  },
+  {
+    name: "revans.ai",
+    href: "https://revans.ai/",
+    label: "Investor",
+    mark: "R",
+    image: "project-screens/revans.webp",
+    tone: "plum",
+    category: "investments",
+    description:
+      "Feedback operations software that turns reviews and surveys into visible patterns and measurable improvements.",
+  },
   {
     name: "taba.sh",
     href: "https://taba.sh",
@@ -18,6 +85,7 @@ export const projects: Project[] = [
     mark: ">_",
     image: "project-screens/taba.webp",
     tone: "graphite",
+    category: "tooling",
     description:
       "Git worktree collections for work that spans repositories, agents, and environments. One workspace per task.",
   },
@@ -28,6 +96,7 @@ export const projects: Project[] = [
     mark: "pqx",
     image: "project-screens/pqx.webp",
     tone: "forest",
+    category: "tooling",
     description:
       "Personal UX principles for people and coding agents, explored through an interactive affordance-cycle guide.",
   },
@@ -38,6 +107,7 @@ export const projects: Project[] = [
     mark: "ppf",
     image: "project-screens/ppf.webp",
     tone: "blue",
+    category: "tooling",
     description:
       "Past in Git, present in code, future in the tracker — deterministic agent guidance instead of drifting prose.",
   },
@@ -48,6 +118,7 @@ export const projects: Project[] = [
     mark: "W",
     image: "project-screens/weeks.webp",
     tone: "forest",
+    category: "productivity",
     description:
       "Staff scheduling for the messy parts of real operations, with an API and agent-friendly command-line tools.",
   },
@@ -57,6 +128,7 @@ export const projects: Project[] = [
     label: "Budgets and Inventory",
     mark: "K",
     tone: "amber",
+    category: "productivity",
     description:
       "A focused application for shared money, clear records, and less administrative friction.",
   },
@@ -67,80 +139,52 @@ export const projects: Project[] = [
     mark: "↻",
     image: "project-screens/jenda.webp",
     tone: "blue",
+    category: "productivity",
     description:
       "A shared, understandable view of time-based workflows — built to make complex processes easier to run together.",
   },
   {
-    name: "OMS Prüfservice",
-    href: "https://oms-pruefservice.de",
-    label: "Consultant / Data Lead",
-    mark: "Ω",
-    image: "project-screens/oms.webp",
-    tone: "blue",
-    description:
-      "Digital platforms and technology work for electrical safety at scale across Germany.",
-  },
-  {
-    name: "whoo",
-    href: "https://whoo.ai",
-    label: "Cloud-based Intercoms",
-    mark: "◎",
-    image: "project-screens/whoo.webp",
+    name: "anuary.app",
+    href: "https://anuary.app/",
+    label: "Free to use today",
+    mark: "A",
+    image: "project-screens/anuary.webp",
     tone: "plum",
+    category: "productivity",
     description:
-      "Through Talendos: product and platform work where applied AI, customer experience, and operations meet.",
-  },
-  {
-    name: "inquoto.ai",
-    href: "https://inquoto.ai/",
-    label: "Founding partner & CTO",
-    mark: "IQ",
-    image: "project-screens/inquoto.webp",
-    tone: "blue",
-    description:
-      "AI-powered tender management for construction and finishing trades across Germany, Austria, and Switzerland.",
-  },
-  {
-    name: "Talendos",
-    href: "https://talendos.com",
-    label: "Emerging values",
-    mark: "T",
-    image: "project-screens/talendos.webp",
-    tone: "forest",
-    description:
-      "My consultancy and investment company, centred on digital business platforms and durable partnerships.",
-  },
-  {
-    name: "Faktum Faktura",
-    href: "https://www.faktumfaktura.de",
-    label: "Co-owner",
-    mark: "F",
-    image: "project-screens/faktum-faktura.webp",
-    tone: "amber",
-    description:
-      "Straightforward invoicing software for small businesses, including e-invoices and local-first data.",
-  },
-  {
-    name: "CC Billing",
-    href: "https://www.carecloud.de/",
-    label: "Co-owner",
-    mark: "CC",
-    image: "project-screens/carecloud.webp",
-    tone: "blue",
-    description:
-      "Billing software for residential elderly care, built as part of the CareCloud platform for care documentation and operations.",
-  },
-  {
-    name: "revans.ai",
-    href: "https://revans.ai/",
-    label: "Early-stage investor",
-    mark: "R",
-    image: "project-screens/revans.webp",
-    tone: "plum",
-    description:
-      "Feedback operations software that turns reviews and surveys into visible patterns and measurable improvements.",
+      "A shared annual planner that brings the year, holidays, and the plans around them into one clear view.",
   },
 ];
+
+export const projectSections = [
+  {
+    id: "companies",
+    eyebrow: "Operating roles",
+    title: "Companies I build.",
+    summary:
+      "Long-term responsibility for product, technology, data, and the teams around them.",
+  },
+  {
+    id: "investments",
+    eyebrow: "Through Talendos",
+    title: "Investments.",
+    summary: "Software companies I back as an investor through Talendos.",
+  },
+  {
+    id: "tooling",
+    eyebrow: "Principles into practice",
+    title: "Tooling.",
+    summary:
+      "Small, opinionated tools for agents, product work, and durable software practice.",
+  },
+  {
+    id: "productivity",
+    eyebrow: "Free to use today",
+    title: "Productivity apps.",
+    summary:
+      "Focused applications for planning, coordination, and shared operational clarity.",
+  },
+] as const;
 
 export const interests = [
   {

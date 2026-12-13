@@ -1901,3 +1901,374 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Portfolio: one responsive, vertically scrolling composition. */
+.portfolio-page {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.portfolio-page .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(1rem);
+}
+.portfolio-page main {
+  display: block;
+}
+.social-text-links {
+  gap: 0.9rem;
+}
+.social-text-links a {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+.portfolio-overview {
+  display: grid;
+  min-height: calc(100svh - 4.25rem);
+  padding-block: clamp(1.5rem, 3.5vh, 3rem) 1rem;
+  grid-template-rows: auto auto auto minmax(2rem, 1fr);
+  gap: clamp(0.9rem, 2vh, 1.5rem);
+  align-content: center;
+}
+.overview-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: end;
+}
+.overview-hero h1 {
+  max-width: 14ch;
+  font-size: clamp(3rem, 5.2vw, 5.4rem);
+}
+.overview-hero .intro {
+  max-width: 52rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+}
+.overview-profile {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: rgba(255, 255, 255, 0.46);
+}
+.overview-profile img {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 0.85rem;
+  object-fit: cover;
+  box-shadow: 0 0.8rem 2rem rgba(24, 34, 29, 0.12);
+}
+.overview-profile p:last-child {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.talendos-umbrella {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 0.8rem 1rem;
+  align-items: baseline;
+  padding: 0.9rem 1rem;
+  border-block: 1px solid var(--line);
+  text-decoration: none;
+}
+.talendos-umbrella strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.talendos-umbrella > span:nth-child(3) {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.talendos-umbrella:hover strong {
+  color: var(--accent);
+}
+.category-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.category-summary a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(0.75rem, 1.4vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.42);
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+.category-summary a:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+.summary-index,
+.summary-count {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.65rem;
+}
+.category-summary strong,
+.category-summary small {
+  display: block;
+}
+.category-summary strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.category-summary small {
+  margin-top: 0.2rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.summary-count {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.scroll-cue {
+  align-self: end;
+  justify-self: center;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+.scroll-cue span {
+  margin-left: 0.4rem;
+  color: var(--accent);
+}
+.portfolio-content {
+  padding-bottom: clamp(2rem, 6vw, 6rem);
+}
+.work-section {
+  padding-block: clamp(3.2rem, 7vw, 7rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 5.25rem;
+}
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 34rem);
+  gap: clamp(1.5rem, 6vw, 6rem);
+  align-items: end;
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+.section-heading h2 {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 4.5vw, 4.7rem);
+}
+.section-heading > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.55;
+}
+.project-grid,
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+.portfolio-card {
+  min-height: 27rem;
+  height: auto;
+  padding: clamp(1rem, 1.7vw, 1.35rem);
+}
+.portfolio-card .project-visual {
+  flex: none;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+.portfolio-card .project-mark {
+  margin-bottom: auto;
+}
+.portfolio-card .project-copy {
+  margin-top: 1rem;
+}
+.portfolio-card p:last-of-type {
+  display: block;
+  overflow: visible;
+  font-size: 0.86rem;
+  -webkit-line-clamp: unset;
+}
+.portfolio-interest {
+  min-height: 25rem;
+}
+.portfolio-interest .interest-visual {
+  flex: none;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+.portfolio-interest h3,
+.portfolio-interest.has-visual h3 {
+  margin-top: 0.8rem;
+}
+.open-source-section {
+  padding-bottom: 0;
+}
+.portfolio-footer {
+  min-height: 3rem;
+}
+
+@media (max-width: 54rem) {
+  .overview-hero {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: 1.5rem;
+  }
+  .overview-profile {
+    grid-template-columns: 1fr;
+  }
+  .overview-profile img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .section-heading > p {
+    max-width: 48rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .portfolio-page .site-header {
+    position: sticky;
+  }
+  .portfolio-overview {
+    min-height: calc(100svh - 6.2rem);
+    padding-block: 1rem 0.75rem;
+    gap: 0.75rem;
+    align-content: stretch;
+  }
+  .overview-hero {
+    grid-template-columns: minmax(0, 1fr) 4.4rem;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .overview-hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.15rem, 10.2vw, 2.85rem);
+  }
+  .overview-hero .intro {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .overview-profile {
+    display: block;
+    padding: 0.25rem;
+    border-radius: 0.8rem;
+  }
+  .overview-profile img {
+    width: 3.9rem;
+    height: 3.9rem;
+    border-radius: 0.62rem;
+  }
+  .overview-profile > div {
+    display: none;
+  }
+  .talendos-umbrella {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.35rem 0.65rem;
+    padding: 0.65rem 0;
+  }
+  .talendos-umbrella .eyebrow {
+    grid-column: 1 / -1;
+    font-size: 0.58rem;
+  }
+  .talendos-umbrella strong {
+    font-size: 1rem;
+  }
+  .talendos-umbrella > span:nth-child(3) {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+  .category-summary {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .category-summary a {
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.7rem;
+  }
+  .category-summary strong {
+    font-size: 0.95rem;
+  }
+  .category-summary small {
+    font-size: 0.62rem;
+  }
+  .summary-count {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+  .scroll-cue {
+    margin-top: 0.1rem;
+  }
+  .work-section {
+    padding-block: 3rem;
+    scroll-margin-top: 6.5rem;
+  }
+  .section-heading {
+    margin-bottom: 1.2rem;
+  }
+  .section-heading h2 {
+    max-width: none;
+    font-size: 2.25rem;
+  }
+  .section-heading > p {
+    font-size: 0.84rem;
+  }
+  .project-grid,
+  .interest-grid {
+    gap: 0.9rem;
+  }
+  .portfolio-card,
+  .portfolio-interest {
+    min-height: 0;
+  }
+  .portfolio-card .project-visual,
+  .portfolio-interest .interest-visual {
+    aspect-ratio: 16 / 8.5;
+  }
+  .portfolio-interest {
+    padding: 1rem;
+  }
+  .portfolio-footer {
+    min-height: 2rem;
+  }
+}
+
+@media (max-height: 42rem) and (min-width: 38.01rem) {
+  .portfolio-overview {
+    min-height: auto;
+  }
+}
