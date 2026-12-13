@@ -22,6 +22,26 @@ export const projects: Project[] = [
       "Git worktree collections for work that spans repositories, agents, and environments. One workspace per task.",
   },
   {
+    name: "pqx.design",
+    href: "https://pqx.design/",
+    label: "UX principles",
+    mark: "pqx",
+    image: "project-screens/pqx.webp",
+    tone: "forest",
+    description:
+      "Personal UX principles for people and coding agents, explored through an interactive affordance-cycle guide.",
+  },
+  {
+    name: "ppf",
+    href: "https://github.com/lcorneliussen/ppf",
+    label: "Agent guidance",
+    mark: "ppf",
+    image: "project-screens/ppf.webp",
+    tone: "blue",
+    description:
+      "Past in Git, present in code, future in the tracker — deterministic agent guidance instead of drifting prose.",
+  },
+  {
     name: "weeks.app",
     href: "https://about.weeks.app",
     label: "Shift planning",
