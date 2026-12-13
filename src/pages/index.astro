@@ -180,8 +180,9 @@ const xProfile = await getXProfileStatus();
               <h2 id="work-title">Things I build.</h2>
             </div>
             <div class="reel-navigation" aria-label="Work scroller controls">
-              <span class="reel-status" data-reel-status aria-live="polite">
-                1 / {projects.length}
+              <span class="reel-status" aria-live="polite">
+                <span data-reel-status>1 / {projects.length}</span>
+                <span class="mobile-reel-count">{projects.length} projects</span>
               </span>
               <div class="reel-controls">
                 <button
@@ -201,7 +202,7 @@ const xProfile = await getXProfileStatus();
             class="card-reel project-reel"
             data-reel
             tabindex="0"
-            aria-label="Selected work. Swipe or use arrow keys to browse."
+            aria-label="Selected work projects"
           >
             {projects.map((project, index) => (
               <a
@@ -255,8 +256,11 @@ const xProfile = await getXProfileStatus();
               class="reel-navigation"
               aria-label="Interest scroller controls"
             >
-              <span class="reel-status" data-reel-status aria-live="polite">
-                1 / {interests.length}
+              <span class="reel-status" aria-live="polite">
+                <span data-reel-status>1 / {interests.length}</span>
+                <span class="mobile-reel-count">
+                  {interests.length} contributions
+                </span>
               </span>
               <div class="reel-controls">
                 <button
@@ -276,7 +280,7 @@ const xProfile = await getXProfileStatus();
             class="card-reel interest-reel"
             data-reel
             tabindex="0"
-            aria-label="My open-source projects and contributions. Swipe or use arrow keys to browse."
+            aria-label="My open-source projects and contributions"
           >
             {interests.map((interest, index) => (
               <article
